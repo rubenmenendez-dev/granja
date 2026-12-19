@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Granja</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232f5d45'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia' font-size='22' fill='%23fff'%3ELG%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game">
+      <section class="scene" id="scene" aria-label="Vista de la casa y la granja">
+        <img class="scene-photo" src="./assets/casa-granja.jpg" alt="Casa de campo y jardín" />
+        <div class="scene-shade"></div>
+
+        <header class="hud">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">LG</span>
+            <div>
+              <strong>La Granja</strong>
+              <small id="dayLabel">Día 1 · Primavera</small>
+            </div>
+          </div>
+          <div class="resources" aria-label="Recursos">
+            <span title="Monedas">◉ <b id="coins">240</b></span>
+            <span title="Energía">⚡ <b id="energy">100</b></span>
+          </div>
+        </header>
+
+        <nav class="locations" aria-label="Zonas de la granja">
+          <button class="location active" data-location="Casa" data-action="Entrar en casa">
+            <span>01</span><b>Casa</b>
+          </button>
+          <button class="location" data-location="Huerto" data-action="Cosechar verduras">
+            <span>02</span><b>Huerto</b>
+          </button>
+          <button class="location" data-location="Establo" data-action="Cuidar animales">
+            <span>03</span><b>Establo</b>
+          </button>
+          <button class="location" data-location="Gallinero" data-action="Recoger huevos">
+            <span>04</span><b>Gallinero</b>
+          </button>
+        </nav>
+
+        <div class="focus-card">
+          <div>
+            <small>Zona actual</small>
+            <h1 id="locationTitle">Casa principal</h1>
+          </div>
+          <button id="actionButton" type="button">
+            <span id="actionText">Entrar en casa</span>
+            <b aria-hidden="true">→</b>
+          </button>
+        </div>
+
+        <button class="hotspot hotspot-house" type="button" data-location="Casa" data-action="Entrar en casa" aria-label="Ir a la casa">
+          <span>Casa</span>
+        </button>
+        <button class="hotspot hotspot-garden" type="button" data-location="Huerto" data-action="Cosechar verduras" aria-label="Ir al huerto">
+          <span>Huerto</span>
+        </button>
+        <button class="hotspot hotspot-barn" type="button" data-location="Establo" data-action="Cuidar animales" aria-label="Ir al establo">
+          <span>Establo</span>
+        </button>
+      </section>
+
+      <aside class="side-panel" aria-label="Mapa y tareas">
+        <button class="panel-close" id="panelClose" type="button" aria-label="Cerrar panel">×</button>
+        <div class="panel-heading">
+          <small>Explora el terreno</small>
+          <h2>Mapa de la granja</h2>
+        </div>
+
+        <div class="mini-map" id="miniMap" aria-label="Mapa interactivo">
+          <span class="map-lawn"></span>
+          <button class="map-building map-house selected" data-location="Casa" data-action="Entrar en casa" aria-label="Casa">Casa</button>
+          <button class="map-building map-garden" data-location="Huerto" data-action="Cosechar verduras" aria-label="Huerto">Huerto</button>
+          <button class="map-building map-barn" data-location="Establo" data-action="Cuidar animales" aria-label="Establo">Establo</button>
+          <button class="map-building map-coop" data-location="Gallinero" data-action="Recoger huevos" aria-label="Gallinero">Gallinero</button>
+          <span class="map-path"></span>
+        </div>
+
+        <div class="tasks">
+          <div class="task-heading">
+            <h3>Tareas</h3>
+            <span id="taskCount">1/3</span>
+          </div>
+          <label class="task done">
+            <input type="checkbox" checked />
+            <span><b>Desayunar</b><small>Hecho</small></span>
+          </label>
+          <label class="task">
+            <input type="checkbox" id="eggTask" />
+            <span><b>Recoger huevos</b><small>+20 monedas</small></span>
+          </label>
+          <label class="task">
+            <input type="checkbox" id="gardenTask" />
+            <span><b>Cosechar verduras</b><small>+15 monedas</small></span>
+          </label>
+        </div>
+      </aside>
+
+      <button class="mobile-map" id="mobileMap" type="button" aria-label="Abrir mapa">
+        <span>Mapa</span>
+      </button>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
