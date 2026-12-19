@@ -115,7 +115,7 @@ road.rotation.x=-Math.PI/2; road.position.set(-2,-.01,18); road.receiveShadow=tr
 road.visible=false;
 
 const textureLoader = new THREE.TextureLoader();
-const photo = textureLoader.load("/assets/casa-granja.jpg");
+const photo = textureLoader.load(`${import.meta.env.BASE_URL}assets/casa-granja.jpg`);
 photo.colorSpace = THREE.SRGBColorSpace;
 photo.anisotropy = renderer.capabilities.getMaxAnisotropy();
 scene.background = photo;
@@ -298,7 +298,7 @@ person.rotation.y=Math.PI;
 person.userData.limbs={};
 scene.add(person);
 const personLoader=new GLTFLoader();
-personLoader.load("/assets/protagonist.glb",(gltf)=>{
+personLoader.load(`${import.meta.env.BASE_URL}assets/protagonist.glb`,(gltf)=>{
   const model=gltf.scene;
   model.scale.setScalar(1.18);
   model.rotation.y=Math.PI;
