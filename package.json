@@ -1,0 +1,28 @@
+{
+  "name": "granja",
+  "version": "1.0.0",
+  "description": "Juego web interactivo de la casa y granja.",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rubenmenendez-dev/granja.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rubenmenendez-dev/granja/issues"
+  },
+  "homepage": "https://github.com/rubenmenendez-dev/granja#readme",
+  "dependencies": {
+    "three": "^0.181.2",
+    "vite": "^7.2.7"
+  }
+}
